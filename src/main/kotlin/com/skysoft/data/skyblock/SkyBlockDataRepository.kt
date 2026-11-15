@@ -186,7 +186,8 @@ object SkyBlockDataRepository {
 
     internal fun displayStack(key: ItemListEntryKey): ItemStack? = catalog?.stack(key)
 
-    fun itemKey(internalName: String): ItemListEntryKey = ItemListEntryKey(ItemListEntryKind.SKYBLOCK, internalName)
+    fun itemKey(internalName: String): ItemListEntryKey =
+        ItemListEntryKey(ItemListEntryKind.SKYBLOCK, canonicalSkyBlockItemId(internalName))
 
     internal fun applyUpdated(updated: SkyBlockDataSnapshot, revision: String) {
         loadingRequest.cancel()
