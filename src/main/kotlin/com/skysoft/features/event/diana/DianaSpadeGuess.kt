@@ -60,7 +60,7 @@ internal object DianaSpadeGuess {
     }
 
     private const val SPADE_TRAIL_WINDOW_MILLIS = 3_000L
-    private const val SPADE_CONFIRM_RADIUS = 8.0
+    private const val SPADE_CONFIRM_RADIUS = 50.0
 }
 
 private const val BURROW_GUESS_Y_OFFSET = 0.5
