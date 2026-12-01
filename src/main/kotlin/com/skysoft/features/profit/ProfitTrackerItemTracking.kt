@@ -69,12 +69,8 @@ internal class ProfitTrackerItemTracking {
         val grossRemovals = (batch.changes.keys + batch.grossGains.keys).associateWith { itemId ->
             (batch.grossGains.getOrDefault(itemId, 0) - batch.changes.getOrDefault(itemId, 0)).coerceAtLeast(0)
         }
-        val withoutRemovals = removalSuppressions.consume(batch.changes, grossRemovals) { amount, _, suppressed ->
-            amount + suppressed
-        }
-        return suppressions.consume(withoutRemovals, batch.grossGains) { amount, grossGain, suppressed ->
-            amount - (suppressed - (grossGain - amount).coerceAtLeast(0)).coerceAtLeast(0)
-        }
+        val withoutRemovals = removalSuppressions.consume(batch.changes, grossRemovals, Int::plus)
+        return suppressions.consume(withoutRemovals, batch.grossGains, Int::minus)
     }
 
     fun suppressGain(itemId: String, amount: Int) = suppressions.add(itemId, amount)
@@ -102,13 +98,12 @@ private class ProfitItemSuppressions(private val keepLatestExpiry: Boolean) {
     fun consume(
         changes: Map<String, Int>,
         grossAmounts: Map<String, Int>,
-        remainingAmount: (amount: Int, grossAmount: Int, suppressed: Int) -> Int,
+        remainingAmount: (amount: Int, suppressed: Int) -> Int,
     ): Map<String, Int> = buildMap {
         val now = System.currentTimeMillis()
         suppressions.entries.removeIf { (_, suppression) -> suppression.expiresAtMillis <= now }
         (changes.keys + grossAmounts.keys).forEach { itemId ->
-            val grossAmount = grossAmounts[itemId] ?: 0
-            val remaining = remainingAmount(changes[itemId] ?: 0, grossAmount, take(itemId, grossAmount))
+            val remaining = remainingAmount(changes[itemId] ?: 0, take(itemId, grossAmounts[itemId] ?: 0))
             if (remaining != 0) put(itemId, remaining)
         }
     }

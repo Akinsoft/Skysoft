@@ -26,13 +26,10 @@ object SkyBlockItemChanges {
             "SkyBlock Sacks item changes",
             isActive = ::hasActiveListeners,
         ) { sackChange ->
-            val changes = buildMap {
-                sackChange.changes.forEach { change ->
-                    val itemId = SkyBlockItemNames.itemId(change.displayName) ?: return@forEach
-                    put(itemId, getOrDefault(itemId, 0) + change.amount)
-                }
+            sackChange.changes.forEach { change ->
+                val itemId = SkyBlockItemNames.itemId(change.displayName) ?: return@forEach
+                pendingChanges.add(SkyBlockItemChangeSource.SACKS, mapOf(itemId to change.amount), sackChange.windowSeconds)
             }
-            pendingChanges.add(SkyBlockItemChangeSource.SACKS, changes, sackChange.windowSeconds)
         }
         SkysoftClientEvents.onEndTick(
             "SkyBlock item changes",

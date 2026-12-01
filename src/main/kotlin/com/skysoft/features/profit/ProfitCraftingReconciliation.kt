@@ -21,9 +21,14 @@ internal class ProfitCraftingReconciliation {
     ): Map<String, Int> {
         val now = System.currentTimeMillis()
         removals.entries.removeIf { (_, pending) -> pending.expiresAtMillis <= now }
-        if (source != SkyBlockItemChangeSource.SACKS && source != SkyBlockItemChangeSource.HUNTING_BOX) {
+        val sackRemovals = mutableMapOf<String, Int>()
+        if (source != SkyBlockItemChangeSource.HUNTING_BOX) {
             changes.forEach { (itemId, amount) ->
                 if (amount >= 0 || itemId !in allowedItems) return@forEach
+                if (source == SkyBlockItemChangeSource.SACKS) {
+                    sackRemovals[itemId] = -amount
+                    return@forEach
+                }
                 val key = target to itemId
                 removals[key] = PendingRemoval(
                     amount = removals.getOrDefault(key, PendingRemoval(0, 0)).amount - amount,
@@ -38,18 +43,23 @@ internal class ProfitCraftingReconciliation {
                 if (outputAmount <= 0 || outputId !in allowedItems) return@forEach
                 val conversion = craftingConversionsFor(outputId).firstOrNull { conversion ->
                     outputAmount.toLong() % conversion.outputCount == 0L &&
-                        removals.containsKey(target to conversion.inputId)
+                        (conversion.inputId in sackRemovals || removals.containsKey(target to conversion.inputId))
                 } ?: return@forEach
-                val key = target to conversion.inputId
-                val pending = removals.getValue(key)
                 val required = conversion.inputCount * outputAmount / conversion.outputCount
-                val consumed = minOf(pending.amount.toLong(), required).toInt()
-                if (consumed == pending.amount) removals.remove(key) else {
-                    removals[key] = pending.copy(amount = pending.amount - consumed)
-                }
+                val consumed = sackRemovals.remove(conversion.inputId)?.let { removed -> minOf(removed.toLong(), required).toInt() }
+                    ?: consumePendingRemoval(target to conversion.inputId, required)
                 put(conversion.inputId, getOrDefault(conversion.inputId, 0) - consumed)
             }
         }
+    }
+
+    private fun consumePendingRemoval(key: Pair<ProfitTrackerTarget, String>, required: Long): Int {
+        val pending = removals.getValue(key)
+        val consumed = minOf(pending.amount.toLong(), required).toInt()
+        if (consumed == pending.amount) removals.remove(key) else {
+            removals[key] = pending.copy(amount = pending.amount - consumed)
+        }
+        return consumed
     }
 
     fun clear(target: ProfitTrackerTarget? = null) {
