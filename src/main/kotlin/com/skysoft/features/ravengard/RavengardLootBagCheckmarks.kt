@@ -16,7 +16,6 @@ import com.skysoft.utils.render.WorldRenderDispatcher
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.multiplayer.ClientLevel
@@ -102,7 +101,7 @@ object RavengardLootBagCheckmarks {
     private val CHECKMARK = Component.literal("\u2714").withStyle { style ->
         style.withColor(TextColor.fromRgb(CHECKMARK_COLOR)).withBold(true)
     }
-    private val CHECKMARK_STYLE = WorldLabelStyle(displayMode = Font.DisplayMode.NORMAL)
+    private val CHECKMARK_STYLE = WorldLabelStyle(hideBehindWalls = true)
     private val OPEN_TIMEOUT = 10.seconds
     private const val DEAD_BODY_TITLE = "Dead Body"
     private const val MAX_PAIR_DISTANCE_SQUARED = 1.0

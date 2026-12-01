@@ -11,6 +11,9 @@ import net.minecraft.network.chat.Component
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.resources.Identifier
+import net.minecraft.world.level.ClipContext
+import net.minecraft.world.phys.HitResult
+import net.minecraft.world.phys.Vec3
 
 object WorldLabelRenderer {
     fun draw(
@@ -95,6 +98,7 @@ object WorldLabelRenderer {
         style: WorldLabelStyle,
         render: (Font, Float) -> Unit,
     ) {
+        if (style.hideBehindWalls && !isVisibleFromCamera(context, anchor)) return
         val font = Minecraft.getInstance().font
         val cameraPosition = context.camera.position().toWorldVec()
         val distance = cameraPosition.distance(anchor).coerceAtLeast(MIN_DISTANCE)
@@ -115,6 +119,21 @@ object WorldLabelRenderer {
         }
     }
 
+    private fun isVisibleFromCamera(context: SkysoftRenderContext, anchor: WorldVec): Boolean {
+        val level = Minecraft.getInstance().level ?: return false
+        val cameraEntity = context.camera.entity() ?: return false
+        val hit = level.clip(
+            ClipContext(
+                context.camera.position(),
+                Vec3(anchor.x, anchor.y, anchor.z),
+                ClipContext.Block.VISUAL,
+                ClipContext.Fluid.NONE,
+                cameraEntity,
+            ),
+        )
+        return hit.type == HitResult.Type.MISS
+    }
+
     private fun submitText(
         context: SkysoftRenderContext,
         component: Component,
@@ -122,10 +141,8 @@ object WorldLabelRenderer {
         y: Float,
         style: WorldLabelStyle,
     ) {
-        if (style.displayMode == Font.DisplayMode.SEE_THROUGH) {
-            submitTextLayer(context, component, x, y, style, Font.DisplayMode.NORMAL)
-        }
-        submitTextLayer(context, component, x, y, style, style.displayMode)
+        submitTextLayer(context, component, x, y, style, Font.DisplayMode.NORMAL)
+        submitTextLayer(context, component, x, y, style, Font.DisplayMode.SEE_THROUGH)
     }
 
     private fun submitTextLayer(
@@ -234,7 +251,7 @@ data class WorldLabelStyle(
     val backgroundColor: Int = 0,
     val outlineColor: Int = 0,
     val shadow: Boolean = true,
-    val displayMode: Font.DisplayMode = Font.DisplayMode.SEE_THROUGH,
+    val hideBehindWalls: Boolean = false,
 ) {
     fun scaleAt(distance: Double): Float = (distance.coerceAtMost(maxRenderDistance) / scaleDistance * scaleMultiplier)
         .coerceIn(minScale, maxScale).toFloat()

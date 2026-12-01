@@ -14,7 +14,6 @@ import com.skysoft.utils.render.EntityLabelRenderer
 import com.skysoft.utils.render.SkysoftRenderContext
 import com.skysoft.utils.render.WorldLabelStyle
 import com.skysoft.utils.render.WorldRenderDispatcher
-import net.minecraft.client.gui.Font
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.Entity
 
@@ -78,7 +77,7 @@ internal object BestiaryWorldHighlights {
         }
         val style = WorldLabelStyle(
             textColor = config.details.textColor.get().toColor().rgb,
-            displayMode = Font.DisplayMode.NORMAL,
+            hideBehindWalls = true,
         )
         SkyBlockMobEntityMatcher.visibleSignals(SkyBlockBestiaryFamilies.mobNames(config.selectedMobs)).forEach { signal ->
             val anchor = signal.nameplate ?: signal.entity ?: return@forEach

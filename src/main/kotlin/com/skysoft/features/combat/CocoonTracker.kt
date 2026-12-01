@@ -25,7 +25,6 @@ import com.skysoft.utils.render.WorldRenderDispatcher
 import kotlin.math.abs
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.Font
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.decoration.ArmorStand
@@ -323,11 +322,7 @@ object CocoonTracker {
     private const val TIMER_YELLOW_THRESHOLD_MILLIS = 1_000L
     private const val NAME_SCAN_INTERVAL_TICKS = 4
     private val LABEL_OFFSET = WorldVec(0.0, 1.6, 0.0)
-    private val LABEL_STYLE = WorldLabelStyle(
-        maxRenderDistance = 80.0,
-        maxScale = 6.0,
-        displayMode = Font.DisplayMode.NORMAL,
-    )
+    private val LABEL_STYLE = WorldLabelStyle(maxRenderDistance = 80.0, maxScale = 6.0)
     private const val COCOON_HEAD_TEXTURE =
         "eyJ0aW1lc3RhbXAiOjE1ODMxMjMyODkwNTMsInByb2ZpbGVJZCI6IjkxZjA0ZmU5MGYzNjQzYjU4ZjIwZTMzNzVmODZkMzll" +
             "IiwicHJvZmlsZU5hbWUiOiJTdG9ybVN0b3JteSIsInNpZ25hdHVyZVJlcXVpcmVkIjp0cnVlLCJ0ZXh0dXJlcyI6eyJTS0lOIjp7" +

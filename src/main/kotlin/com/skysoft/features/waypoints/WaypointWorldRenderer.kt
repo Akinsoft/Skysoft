@@ -15,7 +15,6 @@ import com.skysoft.utils.toWorldVec
 import java.awt.Color
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.Font
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.world.phys.shapes.CollisionContext
@@ -110,7 +109,6 @@ internal object WaypointWorldRenderer {
         val labelStyle = WorldLabelStyle(
             textColor = if (selected) Color.WHITE.rgb else color.rgb,
             backgroundColor = if (details.labelBackground) LABEL_BACKGROUND else 0,
-            displayMode = Font.DisplayMode.SEE_THROUGH,
             maxRenderDistance = details.renderDistance.toDouble() + LABEL_HEIGHT,
             maxScale = MAX_LABEL_SCALE,
         )

@@ -18,7 +18,6 @@ import com.skysoft.utils.render.WorldLabelStyle
 import com.skysoft.utils.render.WorldRenderDispatcher
 import java.awt.Color
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.Font
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.TextColor
 import net.minecraft.world.entity.Display
@@ -151,5 +150,5 @@ object CapsuleHelper {
     private val AIM_Y = WorldVec(0.0, 0.38, 0.0)
     private val AIM_Z = WorldVec(0.0, 0.0, 0.38)
     private val LABEL_OFFSET = WorldVec(0.0, 0.55, 0.0)
-    private val LABEL_STYLE = WorldLabelStyle(displayMode = Font.DisplayMode.NORMAL)
+    private val LABEL_STYLE = WorldLabelStyle(hideBehindWalls = true)
 }
