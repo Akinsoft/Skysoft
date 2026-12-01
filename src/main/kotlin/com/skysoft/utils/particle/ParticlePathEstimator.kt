@@ -33,12 +33,10 @@ internal class ParticlePathEstimator(
     fun addIfUsable(location: WorldVec): Boolean {
         if (!location.isFinite()) return false
         val last = points.lastOrNull()
-        if (last != null) {
-            val distance = last.distance(location)
-            if (distance == 0.0) return false
-            if (distance > maxPointGap) {
-                points.clear()
-            }
+        if (last != null && last.distance(location) > maxPointGap) {
+            points.clear()
+        } else if (points.any { point -> point.distanceSq(location) < REPEATED_POINT_DISTANCE_SQ }) {
+            return false
         }
         points += location
         return true
@@ -153,5 +151,6 @@ internal class ParticlePathEstimator(
         const val MIN_PIVOT = 1.0E-9
         const val MIN_DERIVATIVE_LENGTH = 1.0E-6
         const val MAX_ESTIMATE_DISTANCE = 500.0
+        const val REPEATED_POINT_DISTANCE_SQ = 1.0E-4
     }
 }
