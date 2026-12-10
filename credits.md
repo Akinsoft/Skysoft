@@ -65,6 +65,8 @@ Credit to David Cole and Luna for the SkyHanni rendering implementations, with r
 - Skysoft files:
   - `src/main/kotlin/com/skysoft/utils/render/item/ItemPictureBlitter.kt`
   - `src/main/kotlin/com/skysoft/utils/render/item/RotatingItemPicture.kt`
+  - `src/main/kotlin/com/skysoft/utils/render/item/RotatingItemPictureRenderer.kt`
+  - `src/main/kotlin/com/skysoft/utils/render/item/SkysoftPipItemRenderers.kt`
   - `src/main/kotlin/com/skysoft/utils/render/shader/RoundedRectShaderParams.kt`
   - `src/main/kotlin/com/skysoft/utils/render/shader/SkysoftCircleRenderState.kt`
   - `src/main/kotlin/com/skysoft/utils/render/shader/SkysoftCircleShaderRenderer.kt`
@@ -72,13 +74,9 @@ Credit to David Cole and Luna for the SkyHanni rendering implementations, with r
   - `src/main/resources/assets/skysoft/shaders/circle_deferred.vsh`
   - `src/target26_2/java/com/skysoft/mixin/PictureInPictureRendererAccessor.java`
   - `src/target26_2/kotlin/com/skysoft/utils/render/SkysoftPipelineBuilder.kt`
-  - `src/target26_2/kotlin/com/skysoft/utils/render/item/RotatingItemPictureRenderer.kt`
-  - `src/target26_2/kotlin/com/skysoft/utils/render/item/SkysoftPipItemRenderers.kt`
   - `src/target26_2/kotlin/com/skysoft/utils/render/shader/SkysoftVertexFormats.kt`
   - `src/target26_3/java/com/skysoft/mixin/PictureInPictureRendererAccessor.java`
   - `src/target26_3/kotlin/com/skysoft/utils/render/SkysoftPipelineBuilder.kt`
-  - `src/target26_3/kotlin/com/skysoft/utils/render/item/RotatingItemPictureRenderer.kt`
-  - `src/target26_3/kotlin/com/skysoft/utils/render/item/SkysoftPipItemRenderers.kt`
   - `src/target26_3/kotlin/com/skysoft/utils/render/shader/SkysoftVertexFormats.kt`
 - License: GNU Lesser General Public License v2.1 only
 
