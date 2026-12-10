@@ -4,6 +4,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.skysoft.SkysoftMod
 import com.skysoft.config.SkysoftConfigFiles
+import com.skysoft.data.skyblock.CatalogJson.string
 import com.skysoft.utils.SkysoftErrorBoundary
 import com.skysoft.utils.net.AsyncRequestSlot
 import com.skysoft.utils.net.CancellableRequestGroup
@@ -152,9 +153,10 @@ internal object SkyBlockDataUpdater {
         val entities = JsonParser.parseString(json).asJsonObject
         val mobs = JsonObject()
         val npcs = JsonObject()
-        entities.entrySet().forEach { (id, entity) ->
-            val type = entity.asJsonObject.get("type")?.asString.orEmpty()
-            (if (type.isNpcEntityType()) npcs else mobs).add(id, entity)
+        entities.entrySet().forEach { (id, element) ->
+            val entity = element.asJsonObject
+            entity.normalizeEntityType(id)
+            (if (entity.string("type").isNpcEntityType()) npcs else mobs).add(id, entity)
         }
         return mobs.toString() to npcs.toString()
     }

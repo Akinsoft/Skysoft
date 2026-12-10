@@ -9,6 +9,7 @@ import com.skysoft.data.skyblock.CatalogJson.long
 import com.skysoft.data.skyblock.CatalogJson.array
 import com.google.gson.JsonObject
 import com.skysoft.utils.TextUtilities.removeColor
+import com.skysoft.utils.TextUtilities.titleCaseWords
 import net.minecraft.world.item.ItemStack
 
 internal object SkyBlockEntityCatalog {
@@ -19,6 +20,10 @@ internal object SkyBlockEntityCatalog {
     ) {
         entities.values.filter(SkyBlockEntityInfo::isMob).forEach { entity ->
             val key = entityItemKey(entity.id)
+            val classifications = listOfNotNull(
+                PEST_TAG.takeIf { entity.isPest() },
+                MYTHOLOGICAL_CREATURE_TAG.takeIf { entity.isMythologicalCreature() },
+            )
             entries += ItemListEntry(
                 key = key,
                 displayName = entity.name,
@@ -26,9 +31,9 @@ internal object SkyBlockEntityCatalog {
                 searchableText = itemListSearchableText(
                     entity.name,
                     entity.id,
-                    entity.details + entity.type + entity.location.orEmpty() + "mob",
+                    entity.details + entity.type + classifications + entity.location.orEmpty() + "mob",
                 ),
-                tags = setOf("mob", entity.type),
+                tags = setOf("mob", entity.type) + classifications,
             )
             providers[key] = { requireNotNull(SkyBlockEntityStacks.stack(entity)) }
         }
@@ -109,3 +114,29 @@ internal fun String.isNpcEntityType(): Boolean =
     contains("NPC", ignoreCase = true) || contains("Mayor", ignoreCase = true)
 
 internal fun SkyBlockEntityInfo.isMob(): Boolean = !type.isNpcEntityType()
+
+internal fun SkyBlockEntityInfo.isSeaCreature(): Boolean = type.endsWith(SEA_CREATURE_TYPE, ignoreCase = true)
+
+internal fun SkyBlockEntityInfo.isPest(): Boolean = details.hasBestiaryCategory(PEST_BESTIARY_CATEGORY)
+
+internal fun SkyBlockEntityInfo.isMythologicalCreature(): Boolean =
+    details.hasBestiaryCategory(MYTHOLOGICAL_CREATURE_BESTIARY_CATEGORY)
+
+internal fun List<String>.hasBestiaryCategory(category: String): Boolean =
+    any { context -> context.substringBefore(BESTIARY_CONTEXT_SEPARATOR) == category }
+
+internal fun JsonObject.normalizeEntityType(id: String) {
+    val suffix = ENTITY_TYPE_SUFFIX_PATTERN.matchEntire(string("name"))
+    require(has("type") != (suffix != null)) { "Item List entity $id must have exactly one type source" }
+    if (suffix == null) return
+    addProperty("name", suffix.groupValues[1])
+    addProperty("type", suffix.groupValues[2].removeColor().titleCaseWords())
+}
+
+internal const val MYTHOLOGICAL_CREATURE_BESTIARY_CATEGORY = "Mythological Creatures"
+private const val PEST_BESTIARY_CATEGORY = "Garden"
+private const val BESTIARY_CONTEXT_SEPARATOR = " >"
+private const val SEA_CREATURE_TYPE = "Sea Creature"
+private const val PEST_TAG = "Pest"
+private const val MYTHOLOGICAL_CREATURE_TAG = "Mythological Creature"
+private val ENTITY_TYPE_SUFFIX_PATTERN = Regex("(.*?)(?:\\s|§r)*§7\\((.+?)(?:§r)?§7\\)")

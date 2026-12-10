@@ -6,6 +6,9 @@ import com.skysoft.data.skyblock.SkyBlockEntityInfo
 import com.skysoft.data.skyblock.SkyBlockEntityStacks
 import com.skysoft.data.skyblock.SkyBlockSlayerType
 import com.skysoft.data.skyblock.isMob
+import com.skysoft.data.skyblock.isMythologicalCreature
+import com.skysoft.data.skyblock.isPest
+import com.skysoft.data.skyblock.isSeaCreature
 import com.skysoft.gui.tooltip.SkysoftNativeTooltip
 import com.skysoft.utils.NumberUtilities.addSeparators
 import com.skysoft.utils.gui.Rect
@@ -117,9 +120,9 @@ private fun dropChanceLines(entity: SkyBlockEntityInfo, sources: List<SkyBlockDr
 
 private fun derivedEntityDetails(entityId: String, entity: SkyBlockEntityInfo): List<String> = when {
     SkyBlockSlayerType.fromBossEntityId(entityId) != null -> listOf(slayerSpawnDescription(entityId))
-    entity.type.equals("Sea Creature", ignoreCase = true) -> listOf("Caught while fishing")
-    entity.type.contains("Pest", ignoreCase = true) -> listOf("Found in the Garden")
-    entity.type.contains("Mythological", ignoreCase = true) -> listOf("Found during the Mythological Ritual")
+    entity.isSeaCreature() -> listOf("Caught while fishing")
+    entity.isPest() -> listOf("Found in the Garden")
+    entity.isMythologicalCreature() -> listOf("Found during the Mythological Ritual")
     else -> listOf("Source location unknown")
 }
 

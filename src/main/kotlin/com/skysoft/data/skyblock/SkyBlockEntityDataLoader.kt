@@ -63,14 +63,15 @@ internal object SkyBlockEntityDataLoader {
                 WorldVec(position.double("x"), position.double("y"), position.double("z"))
             }
             val plainName = name.removeColor()
-            val type = value.string("type").ifBlank { "Entity" }
+            val type = value.string("type")
+            require(type.isNotBlank()) { "Item List entity $id has no type" }
             val lootTables = SkyBlockEntityCatalog.parseLootTables(id, plainName, value)
             entities[id] = SkyBlockEntityInfo(
                 id = id,
                 name = plainName,
                 type = type,
                 location = entityLocation(value)
-                    ?: "Hub".takeIf { type.equals("Mythological Creature", ignoreCase = true) }
+                    ?: "Hub".takeIf { contexts.hasBestiaryCategory(MYTHOLOGICAL_CREATURE_BESTIARY_CATEGORY) }
                     ?: contexts.firstOrNull(),
                 texture = value.string("texture").takeIf(String::isNotBlank),
                 itemId = value.string("itemId").takeIf(String::isNotBlank),
