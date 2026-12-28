@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.resources.Identifier
 
 internal object HideSillyButtons {
-    private val config get() = SkysoftConfigGui.config().gui.vanillaUi.hideSillyButtons
+    private val config get() = SkysoftConfigGui.config().gui.hideSillyButtons
 
     fun register() {
         val phase = Identifier.fromNamespaceAndPath("skysoft", "menu_button_layout")

@@ -32,7 +32,7 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 
 object ItemProtectionManager {
-    private val config get() = SkysoftConfigGui.config().inventory.protection.protectItem
+    private val config get() = SkysoftConfigGui.config().inventory.protectItem
     private val protectedItemUuids get() = ProfileStorageApi.storage.protectedItemUuids
     private var activeProtectKey: Int? = null
 

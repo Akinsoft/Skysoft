@@ -18,8 +18,15 @@ class SlayerFeatureConfig {
 
     @JvmField
     @field:Expose
-    @field:Category(name = "Alerts", desc = "Boss and miniboss notifications.")
-    val alerts = SlayerAlertsConfig()
+    @field:Category(name = "Boss Alerts", desc = "Show alerts for Slayer boss events.")
+    val bossAlerts = SlayerBossAlertsConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigOption(name = "Miniboss Alert", desc = "Show a title and play a sound when a Slayer miniboss spawns.")
+    @field:MainFeatureToggle
+    @field:ConfigEditorBoolean
+    var minibossAlert = false
 
     @JvmField
     @field:Expose
@@ -35,20 +42,6 @@ class SlayerFeatureConfig {
     @field:MainFeatureToggle
     @field:ConfigEditorBoolean
     var blazeAttunementHighlights = false
-}
-
-class SlayerAlertsConfig {
-    @JvmField
-    @field:Expose
-    @field:Category(name = "Boss Alerts", desc = "Show alerts for Slayer boss events.")
-    val bossAlerts = SlayerBossAlertsConfig()
-
-    @JvmField
-    @field:Expose
-    @field:ConfigOption(name = "Miniboss Alert", desc = "Show a title and play a sound when a Slayer miniboss spawns.")
-    @field:MainFeatureToggle
-    @field:ConfigEditorBoolean
-    var minibossAlert = false
 }
 
 class SlayerTimeToKillConfig {

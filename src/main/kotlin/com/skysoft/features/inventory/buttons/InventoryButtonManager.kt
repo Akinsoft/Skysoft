@@ -46,7 +46,7 @@ object InventoryButtonManager {
 
     internal val backgroundCount get() = buttonStyles.size
 
-    private val config get() = SkysoftConfigGui.config().inventory.controls.inventoryButtons
+    private val config get() = SkysoftConfigGui.config().inventory.inventoryButtons
     private var hoveredButton: InventoryButtonConfig? = null
     private var hoveredMillis = 0L
 

@@ -43,7 +43,7 @@ object InventoryEquipment {
 }
 
 private val inventoryEquipmentConfig
-    get() = SkysoftConfigGui.config().inventory.equipment.inventoryEquipment
+    get() = SkysoftConfigGui.config().inventory.inventoryEquipment
 
 internal fun isInventoryEquipmentAvailable(): Boolean =
     inventoryEquipmentConfig.enabled && HypixelLocationState.inSkyBlock

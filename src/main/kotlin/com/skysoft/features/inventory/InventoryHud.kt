@@ -181,7 +181,7 @@ private enum class InventoryHudPart(val label: String, val width: Int, val heigh
     }
 }
 
-private val inventoryHudConfig get() = SkysoftConfigGui.config().gui.playerHud.inventoryHud
+private val inventoryHudConfig get() = SkysoftConfigGui.config().gui.inventoryHud
 
 private class InventoryHudRenderable(
     private val part: InventoryHudPart,

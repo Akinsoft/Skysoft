@@ -63,17 +63,6 @@ class WorldFeatureConfig : ConfigRepairable {
     @field:Category(name = "Keep Terrain Loaded", desc = "Keep visited terrain beyond the server's view distance loaded.")
     val keepTerrainLoaded = KeepTerrainLoadedConfig()
 
-    @JvmField
-    @field:Expose
-    @field:ConfigGames(SKYBLOCK)
-    @field:ConfigOption(
-        name = "Keep SkyBlock Resource Pack",
-        desc = "Keep Hypixel's SkyBlock resource pack loaded between servers.",
-    )
-    @field:MainFeatureToggle
-    @field:ConfigEditorBoolean
-    var keepSkyBlockResourcePack = false
-
     override fun repairLoadedValues() = repairLoadedConfigs(waypoints, heldItem, droppedItemScaling.settings, zoom)
 }
 

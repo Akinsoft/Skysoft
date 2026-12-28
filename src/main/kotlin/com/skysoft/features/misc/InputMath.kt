@@ -8,7 +8,7 @@ import java.math.RoundingMode
 object InputMath {
     @JvmStatic
     fun compile(lines: Array<String>): String? {
-        if (!SkysoftConfigGui.config().inventory.controls.inputMath ||
+        if (!SkysoftConfigGui.config().utilities.inputMath ||
             !HypixelLocationState.inSkyBlock ||
             !isNumberInput(lines)
         ) {

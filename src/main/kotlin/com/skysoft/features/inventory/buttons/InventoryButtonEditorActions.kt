@@ -8,7 +8,7 @@ import com.skysoft.gui.HudEditorSnapshot
 import com.skysoft.utils.input.InputHandlingResult
 
 internal fun inventoryButtonEditorState(): HudEditorSnapshot {
-    val config = SkysoftConfigGui.config().inventory.controls.inventoryButtons
+    val config = SkysoftConfigGui.config().inventory.inventoryButtons
     val buttons = config.buttons.map(InventoryButtonConfig::copy)
     val values = buttons.map(InventoryButtonConfig::editorValue)
     return HudEditorSnapshot(values) { config.replaceActiveButtons(buttons) }
@@ -49,7 +49,7 @@ internal enum class InventoryButtonResetShortcutResult {
 }
 
 internal object InventoryButtonEditorActions {
-    private val config get() = SkysoftConfigGui.config().inventory.controls.inventoryButtons
+    private val config get() = SkysoftConfigGui.config().inventory.inventoryButtons
 
     private fun resetButtonPosition(index: Int) {
         val button = config.buttons.getOrNull(index) ?: return

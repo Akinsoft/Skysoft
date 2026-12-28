@@ -20,7 +20,7 @@ import net.minecraft.util.ARGB
 import net.minecraft.world.item.ItemStack
 
 object SelectedItemName {
-    private val config get() = SkysoftConfigGui.config().gui.playerHud.selectedItemName
+    private val config get() = SkysoftConfigGui.config().gui.selectedItemName
 
     fun register() {
         HudEditorRegistry.register(object : RenderableHudEditorElement {

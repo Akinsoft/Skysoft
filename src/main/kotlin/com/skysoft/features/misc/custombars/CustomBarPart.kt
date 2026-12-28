@@ -170,7 +170,7 @@ internal enum class CustomBarPart(val label: String) {
         const val READOUT_WIDTH = 44
         private const val READOUT_ELEMENT_HEIGHT = 11
 
-        private fun usesInventoryHudWidth(): Boolean = SkysoftConfigGui.config().gui.playerHud.inventoryHud.enabled
+        private fun usesInventoryHudWidth(): Boolean = SkysoftConfigGui.config().gui.inventoryHud.enabled
 
         private fun resourceRowWidth(): Int =
             if (usesInventoryHudWidth()) InventoryHudLayout.MAIN_PANEL_WIDTH else HOTBAR_WIDTH
@@ -182,6 +182,6 @@ internal enum class CustomBarPart(val label: String) {
     }
 }
 
-internal val config get() = SkysoftConfigGui.config().gui.playerHud.customBars
+internal val config get() = SkysoftConfigGui.config().gui.customBars
 internal val inRift get() = SkyBlockIsland.THE_RIFT.isInIsland()
 internal val showsRiftTime get() = inRift && !SkyBlockLevelBar.isReplacingExperience

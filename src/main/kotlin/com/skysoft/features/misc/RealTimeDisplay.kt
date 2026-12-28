@@ -13,7 +13,7 @@ import java.time.LocalTime
 import net.minecraft.client.Minecraft
 
 object RealTimeDisplay {
-    private val config get() = SkysoftConfigGui.config().gui.information.realTimeDisplay
+    private val config get() = SkysoftConfigGui.config().gui.realTimeDisplay
 
     fun register() {
         registerRenderableHud(

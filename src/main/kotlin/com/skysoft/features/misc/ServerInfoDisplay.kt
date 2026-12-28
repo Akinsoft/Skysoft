@@ -30,7 +30,7 @@ import net.minecraft.util.Util
 object ServerInfoDisplay {
     private val pingTracker = ServerPingTracker()
     private var hasActiveMetrics = false
-    private val config get() = SkysoftConfigGui.config().gui.information.serverInfoDisplay
+    private val config get() = SkysoftConfigGui.config().gui.serverInfoDisplay
 
     fun register() {
         ServerTpsProvider.registerConsumer(TPS_CONSUMER_ID)

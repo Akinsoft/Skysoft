@@ -178,7 +178,7 @@ class GuiScaleController private constructor() {
                 StorageOverlayController.isActive(screen as? AbstractContainerScreen<*>)
             }
 
-        private fun config(): InventoryScreenConfig = SkysoftConfigGui.config().inventory.appearance.inventoryScreen
+        private fun config(): InventoryScreenConfig = SkysoftConfigGui.config().inventory.inventoryScreen
     }
 }
 

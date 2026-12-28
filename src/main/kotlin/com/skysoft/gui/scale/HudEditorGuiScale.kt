@@ -51,7 +51,7 @@ internal class HudEditorGuiScale(private val hasInventoryScreen: Boolean) {
     }
 
     private fun activeInventoryGuiScale(): Int {
-        val inventoryConfig = SkysoftConfigGui.config().inventory.appearance.inventoryScreen
+        val inventoryConfig = SkysoftConfigGui.config().inventory.inventoryScreen
         val usesInventoryScale = hasInventoryScreen && shouldUseConfiguredInventoryScale(
             inventoryConfig.separateInventoryGuiScale,
             inventoryConfig.settings.isInventoryGuiScaleStorageOnly,

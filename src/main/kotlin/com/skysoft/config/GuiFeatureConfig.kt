@@ -26,13 +26,69 @@ class GuiFeatureConfig : ConfigRepairable {
 
     @JvmField
     @field:Expose
-    @field:Category(name = "Player HUD", desc = "Player status, action bar, and inventory displays.")
-    val playerHud = PlayerHudConfig()
+    @field:Category(name = "Selected Item Name", desc = "Customize the item name shown above the hotbar.")
+    val selectedItemName = SelectedItemNameConfig()
 
     @JvmField
     @field:Expose
-    @field:Category(name = "Information Displays", desc = "Party, time, music, and server information.")
-    val information = InformationDisplaysConfig()
+    @field:Category(name = "Action Bar", desc = "Customize the action bar position and visuals.")
+    val actionBar = SkysoftActionBarConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Custom Bars", desc = "Replace SkyBlock status displays with custom bars.")
+    val customBars = CustomBarsConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Skill EXP Display", desc = "Move Skill EXP gains out of the action bar.")
+    val skillExpDisplay = SkillExpDisplayConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:ConfigOption(
+        name = "SkyBlock Level Bar",
+        desc = "Show your SkyBlock Level and progress on Minecraft's experience bar.",
+    )
+    @field:MainFeatureToggle
+    @field:ConfigEditorBoolean
+    var isSkyBlockLevelBarEnabled = false
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Inventory HUD", desc = "Show your inventory, armor, and equipment in-game.")
+    val inventoryHud = InventoryHudConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Party Display", desc = "Show your current party on screen.")
+    val partyDisplay = PartyDisplayConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Day Display", desc = "Show the current Minecraft day.")
+    val dayDisplay = DayDisplayConfig()
+
+    @JvmField
+    @field:Expose
+    @field:Category(name = "Real Time Display", desc = "Show your local time.")
+    val realTimeDisplay = RealTimeDisplayConfig()
+
+    @JvmField
+    @field:Expose
+    @field:Category(name = "Server Info Display", desc = "Show FPS, TPS, and ping.")
+    val serverInfoDisplay = ServerInfoDisplayConfig()
+
+    @JvmField
+    @field:Expose
+    @field:Category(name = "Spotify Display", desc = "Show your current Spotify playback.")
+    val spotifyDisplay = SpotifyDisplayConfig()
 
     @JvmField
     @field:Expose
@@ -47,12 +103,17 @@ class GuiFeatureConfig : ConfigRepairable {
 
     @JvmField
     @field:Expose
+    @field:Category(name = "Hide Silly Buttons", desc = "Hide selected Minecraft menu buttons.")
+    val hideSillyButtons = HideSillyButtonsConfig()
+
+    @JvmField
+    @field:Expose
     @field:ConfigOption(name = "Render Titles In Front", desc = "Render Skysoft titles in front of open screens.")
     @field:MainFeatureToggle
     @field:ConfigEditorBoolean
     var areTitlesRenderedInFront = false
 
-    override fun repairLoadedValues() = repairLoadedConfigs(playerHud)
+    override fun repairLoadedValues() = repairLoadedConfigs(selectedItemName, actionBar, customBars)
 }
 
 enum class CrosshairVisibility(private val displayName: String) {
@@ -136,11 +197,6 @@ class VanillaUiConfig {
     @field:MainFeatureToggle
     @field:ConfigEditorBoolean
     var isHeartBobbingDisabled = false
-
-    @JvmField
-    @field:Expose
-    @field:Category(name = "Hide Silly Buttons", desc = "Hide selected Minecraft menu buttons.")
-    val hideSillyButtons = HideSillyButtonsConfig()
 }
 
 class ScreenshotManagerConfig {

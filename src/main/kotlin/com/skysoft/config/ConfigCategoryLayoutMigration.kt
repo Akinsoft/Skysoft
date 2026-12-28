@@ -73,48 +73,91 @@ internal object ConfigCategoryLayoutMigration {
         "slayer.minibossAlert" to "slayer.alerts.minibossAlert",
     )
 
+    private val flattenedPaths = mapOf(
+        "inventory.equipment.inventoryEquipment" to "inventory.inventoryEquipment",
+        "inventory.equipment.wardrobeKeybinds" to "inventory.wardrobeKeybinds",
+        "inventory.equipment.equipmentKeybinds" to "inventory.equipmentKeybinds",
+        "inventory.equipment.loadoutKeybinds" to "inventory.loadoutKeybinds",
+        "inventory.controls.inventoryButtons" to "inventory.inventoryButtons",
+        "inventory.controls.slotBindings" to "inventory.slotBindings",
+        "inventory.controls.smoothSwapping" to "inventory.smoothSwapping",
+        "inventory.controls.cursorPositionPreservation" to "inventory.cursorPositionPreservation",
+        "inventory.controls.inputMath" to "utilities.inputMath",
+        "inventory.protection.slotLocking" to "inventory.slotLocking",
+        "inventory.protection.protectItem" to "inventory.protectItem",
+        "inventory.protection.fullInventory" to "inventory.fullInventory",
+        "inventory.appearance.rarityHighlight" to "inventory.rarityHighlight",
+        "inventory.appearance.headDisplaySize" to "inventory.headDisplaySize",
+        "inventory.appearance.inventoryScreen" to "inventory.inventoryScreen",
+        "inventory.tooltips.tooltipScroll" to "inventory.tooltipScroll",
+        "inventory.tooltips.isTooltipBackgroundSolid" to "inventory.isTooltipBackgroundSolid",
+        "inventory.tooltips.maxEnchantChroma" to "inventory.maxEnchantChroma",
+        "gui.playerHud.selectedItemName" to "gui.selectedItemName",
+        "gui.playerHud.actionBar" to "gui.actionBar",
+        "gui.playerHud.skillExpDisplay" to "gui.skillExpDisplay",
+        "gui.playerHud.inventoryHud" to "gui.inventoryHud",
+        "gui.playerHud.customBars" to "gui.customBars",
+        "gui.playerHud.isSkyBlockLevelBarEnabled" to "gui.isSkyBlockLevelBarEnabled",
+        "gui.information.partyDisplay" to "gui.partyDisplay",
+        "gui.information.dayDisplay" to "gui.dayDisplay",
+        "gui.information.spotifyDisplay" to "gui.spotifyDisplay",
+        "gui.information.realTimeDisplay" to "gui.realTimeDisplay",
+        "gui.information.serverInfoDisplay" to "gui.serverInfoDisplay",
+        "gui.vanillaUi.hideSillyButtons" to "gui.hideSillyButtons",
+        "world.keepSkyBlockResourcePack" to "utilities.keepSkyBlockResourcePack",
+        "farming.pests.highlightPests" to "farming.highlightPests",
+        "farming.pests.pestHelper" to "farming.pestHelper",
+        "farming.pests.pestSpawnCooldownWarning" to "farming.pestSpawnCooldownWarning",
+        "slayer.alerts.bossAlerts" to "slayer.bossAlerts",
+        "slayer.alerts.minibossAlert" to "slayer.minibossAlert",
+    )
+
     private val fieldIdentities = mapOf(
-        "InventoryControlsConfig#inputMath" to "MiscFeatureConfig#inputMath",
-        "InventoryTooltipsConfig#isTooltipBackgroundSolid" to "InventoryFeatureConfig#isTooltipBackgroundSolid",
+        "UtilitiesFeatureConfig#inputMath" to "MiscFeatureConfig#inputMath",
         "StorageFeatureConfig#hideSacksMessages" to "ChatFeatureConfig\$MessageFilteringConfig#hideSacksMessages",
         "EnchantingFeatureConfig#isExperimentationTableHelperEnabled" to "InventoryFeatureConfig#isExperimentationTableHelperEnabled",
         "EventFeatureConfig#isMinisterInCalendarShown" to "InventoryFeatureConfig#isMinisterInCalendarShown",
-        "PlayerHudConfig#isSkyBlockLevelBarEnabled" to "GuiFeatureConfig#isSkyBlockLevelBarEnabled",
         "VanillaUiConfig#crosshairVisibility" to "GuiFeatureConfig#crosshairVisibility",
         "VanillaUiConfig#areAbsorptionHeartsMerged" to "GuiFeatureConfig#areAbsorptionHeartsMerged",
         "VanillaUiConfig#isHeartBobbingDisabled" to "GuiFeatureConfig#isHeartBobbingDisabled",
         "WorldFeatureConfig#hideDeadEntities" to "MiscFeatureConfig#hideDeadEntities",
-        "WorldFeatureConfig#keepSkyBlockResourcePack" to "MiscFeatureConfig#keepSkyBlockResourcePack",
+        "UtilitiesFeatureConfig#keepSkyBlockResourcePack" to "MiscFeatureConfig#keepSkyBlockResourcePack",
         "UtilitiesFeatureConfig#shortWarpCommands" to "MiscFeatureConfig#shortWarpCommands",
         "DeathSoundsConfig#enabled" to "SettingsConfig#forIntrests",
         "DeathSoundsSettingsConfig#volume" to "SettingsConfig#forIntrestsVolume",
-        "FarmingPestsConfig#highlightPests" to "FarmingFeatureConfig#highlightPests",
-        "SlayerAlertsConfig#minibossAlert" to "SlayerFeatureConfig#minibossAlert",
     )
 
     fun apply(json: JsonObject) {
         json.moveFieldInto(json, "profitTracker", "profitTrackers")
-        paths.forEach { (oldPath, newPath) ->
+        movePaths(json, paths)
+        json.getObjectOrNull("chat")?.remove("messageFiltering")
+        json.remove("misc")
+    }
+
+    fun flatten(json: JsonObject) = movePaths(json, flattenedPaths)
+
+    fun originalPath(path: String): String = previousPath(previousPath(path, flattenedPaths), paths)
+
+    fun originalFieldIdentity(field: Field): String {
+        val identity = "${field.declaringClass.name}#${field.name}"
+        val localIdentity = identity.removePrefix(CONFIG_PACKAGE)
+        return fieldIdentities[localIdentity]?.let { CONFIG_PACKAGE + it } ?: identity
+    }
+
+    private fun movePaths(json: JsonObject, moves: Map<String, String>) {
+        moves.forEach { (oldPath, newPath) ->
             json.getObjectOrNull(*oldPath.parentPath())?.moveFieldInto(
                 { json.getOrCreateObject(*newPath.parentPath()) },
                 oldPath.substringAfterLast('.'),
                 newPath.substringAfterLast('.'),
             )
         }
-        json.getObjectOrNull("chat")?.remove("messageFiltering")
-        json.remove("misc")
     }
 
-    fun originalPath(path: String): String {
-        val move = paths.entries.firstOrNull { (_, target) -> path == target || path.startsWith("$target.") }
+    private fun previousPath(path: String, moves: Map<String, String>): String {
+        val move = moves.entries.firstOrNull { (_, target) -> path == target || path.startsWith("$target.") }
             ?: return path
         return move.key + path.removePrefix(move.value)
-    }
-
-    fun originalFieldIdentity(field: Field): String {
-        val identity = "${field.declaringClass.name}#${field.name}"
-        val localIdentity = identity.removePrefix(CONFIG_PACKAGE)
-        return fieldIdentities[localIdentity]?.let { CONFIG_PACKAGE + it } ?: identity
     }
 
     private fun String.parentPath(): Array<String> =

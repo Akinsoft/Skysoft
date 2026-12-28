@@ -68,11 +68,11 @@ class InventoryCursorMemory private constructor() {
 
         private fun isUsable(snapshot: CursorSnapshot?): Boolean {
             val capturedAt = snapshot?.capturedAt ?: return false
-            val durationSeconds = SkysoftConfigGui.config().inventory.controls.cursorPositionPreservation.settings.durationSeconds
+            val durationSeconds = SkysoftConfigGui.config().inventory.cursorPositionPreservation.settings.durationSeconds
             return System.nanoTime() - capturedAt <= durationSeconds * NANOS_PER_SECOND
         }
 
-        private fun isEnabled(): Boolean = SkysoftConfigGui.config().inventory.controls.cursorPositionPreservation.enabled
+        private fun isEnabled(): Boolean = SkysoftConfigGui.config().inventory.cursorPositionPreservation.enabled
 
         private fun discard() {
             inventoryScreenClosed = false

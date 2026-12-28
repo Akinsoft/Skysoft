@@ -28,8 +28,30 @@ class UtilitiesFeatureConfig {
 
     @JvmField
     @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:ConfigOption(
+        name = "Input Math",
+        desc = "Calculate equations in SkyBlock number inputs when pressing Enter or Done.",
+    )
+    @field:MainFeatureToggle
+    @field:ConfigEditorBoolean
+    var inputMath = false
+
+    @JvmField
+    @field:Expose
     @field:Category(name = "Screenshot Manager", desc = "Browse and manage Minecraft screenshots.")
     val screenshotManager = ScreenshotManagerConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:ConfigOption(
+        name = "Keep SkyBlock Resource Pack",
+        desc = "Keep Hypixel's SkyBlock resource pack loaded between servers.",
+    )
+    @field:MainFeatureToggle
+    @field:ConfigEditorBoolean
+    var keepSkyBlockResourcePack = false
 
     @JvmField
     @field:Expose

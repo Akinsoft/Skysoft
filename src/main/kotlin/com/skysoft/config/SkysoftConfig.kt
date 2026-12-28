@@ -66,32 +66,14 @@ open class SkysoftConfig(private val saveDisabledReason: String? = null) : Confi
 
     @JvmField
     @field:Expose
-    @field:ConfigGames(SKYBLOCK)
-    @field:Category(name = "Items & Trading", desc = "Browse items and recipes, track Bazaar orders, and configure prices.")
-    val items = ItemsAndTradingConfig()
+    @field:ConfigGames(SKYBLOCK, RAVENGARD)
+    @field:Category(name = "Chat", desc = "Chat history, compacting, and visual settings.")
+    val chat = ChatFeatureConfig()
 
     @JvmField
     @field:Expose
     @field:ConfigGames(SKYBLOCK, RAVENGARD)
-    @field:Category(name = "World & Camera", desc = "World appearance, camera controls, and held item visuals.")
-    val world = WorldFeatureConfig()
-
-    @JvmField
-    @field:Expose
-    @field:ConfigGames(SKYBLOCK)
-    @field:Category(name = "Loot & Profit", desc = "Track activity profit, item changes, and valuable drops.")
-    val loot = LootFeatureConfig()
-
-    @JvmField
-    @field:Expose
-    @field:ConfigGames(SKYBLOCK)
-    @field:Category(name = "Events & Mayors", desc = "Event helpers and mayor information.")
-    val events = EventFeatureConfig()
-
-    @JvmField
-    @field:Expose
-    @field:ConfigGames(SKYBLOCK, RAVENGARD)
-    @field:Category(name = "Inventory", desc = "Equipment, inventory controls, protection, and appearance.")
+    @field:Category(name = "Inventory", desc = "Inventory buttons, equipment, item protection, and tooltips.")
     val inventory = InventoryFeatureConfig()
 
     @JvmField
@@ -99,6 +81,12 @@ open class SkysoftConfig(private val saveDisabledReason: String? = null) : Confi
     @field:ConfigGames(SKYBLOCK)
     @field:Category(name = "Storage", desc = "Browse storage and monitor sack contents.")
     val storageFeatures = StorageFeatureConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Items & Trading", desc = "Browse items and recipes, track Bazaar orders, and configure prices.")
+    val items = ItemsAndTradingConfig()
 
     @JvmField
     @field:Expose
@@ -114,9 +102,9 @@ open class SkysoftConfig(private val saveDisabledReason: String? = null) : Confi
 
     @JvmField
     @field:Expose
-    @field:ConfigGames(SKYBLOCK, RAVENGARD)
-    @field:Category(name = "Chat", desc = "Chat history, compacting, and visual settings.")
-    val chat = ChatFeatureConfig()
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Events & Mayors", desc = "Event helpers and mayor information.")
+    val events = EventFeatureConfig()
 
     @JvmField
     @field:Expose
@@ -165,6 +153,18 @@ open class SkysoftConfig(private val saveDisabledReason: String? = null) : Confi
     @field:ConfigGames(SKYBLOCK)
     @field:Category(name = "Pets", desc = "Pet display and storage settings.")
     val pets = PetFeatureConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK)
+    @field:Category(name = "Loot & Profit", desc = "Track activity profit, item changes, and valuable drops.")
+    val loot = LootFeatureConfig()
+
+    @JvmField
+    @field:Expose
+    @field:ConfigGames(SKYBLOCK, RAVENGARD)
+    @field:Category(name = "World & Camera", desc = "World appearance, camera controls, and held item visuals.")
+    val world = WorldFeatureConfig()
 
     @JvmField
     @field:Expose

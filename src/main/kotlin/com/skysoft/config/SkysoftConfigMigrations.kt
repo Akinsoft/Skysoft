@@ -3,7 +3,7 @@ package com.skysoft.config
 import com.google.gson.JsonObject
 
 internal object SkysoftConfigMigrations {
-    const val CURRENT_CONFIG_MIGRATION_VERSION = 27
+    const val CURRENT_CONFIG_MIGRATION_VERSION = 28
 
     fun apply(json: JsonObject) {
         val migrationVersion = json.get(CONFIG_MIGRATION_VERSION_FIELD)
@@ -45,11 +45,16 @@ internal object SkysoftConfigMigrations {
                 "subcategoryColor",
             )
         }
-        if (migrationVersion < CATEGORY_LAYOUT_VERSION) ConfigCategoryLayoutMigration.apply(json)
+        migrateCategoryLayout(json, migrationVersion)
         if (migrationVersion < KEYBIND_NUMBERING_VERSION) {
             json.addProperty(KEYBIND_NUMBERING_FIELD, KeybindNumbering.GLFW.name)
         }
         json.addProperty(CONFIG_MIGRATION_VERSION_FIELD, CURRENT_CONFIG_MIGRATION_VERSION)
+    }
+
+    private fun migrateCategoryLayout(json: JsonObject, migrationVersion: Int) {
+        if (migrationVersion < CATEGORY_LAYOUT_VERSION) ConfigCategoryLayoutMigration.apply(json)
+        if (migrationVersion < FLATTENED_CATEGORIES_VERSION) ConfigCategoryLayoutMigration.flatten(json)
     }
 
     private fun migrateVanillaUiCategory(json: JsonObject) {
@@ -133,6 +138,7 @@ internal object SkysoftConfigMigrations {
     private const val SETTINGS_APPEARANCE_ACCORDIONS_VERSION = 25
     private const val CATEGORY_LAYOUT_VERSION = 26
     private const val KEYBIND_NUMBERING_VERSION = 27
+    private const val FLATTENED_CATEGORIES_VERSION = 28
     private const val KEYBIND_NUMBERING_FIELD = "keybindNumbering"
     private const val SKYBLOCK_MENU_DROP_FIX_FIELD = "preventSkyBlockMenuOpeningOnInventoryDrop"
 }

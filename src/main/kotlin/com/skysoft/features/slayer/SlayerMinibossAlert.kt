@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
 
 object SlayerMinibossAlert {
-    private val config get() = SkysoftConfigGui.config().slayer.alerts
+    private val config get() = SkysoftConfigGui.config().slayer
 
     fun register() {
         ChatEvents.onVisibleMessage(

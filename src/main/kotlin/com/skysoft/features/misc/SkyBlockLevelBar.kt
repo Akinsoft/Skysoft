@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 
 object SkyBlockLevelBar {
-    private val isEnabled get() = SkysoftConfigGui.config().gui.playerHud.isSkyBlockLevelBarEnabled
+    private val isEnabled get() = SkysoftConfigGui.config().gui.isSkyBlockLevelBarEnabled
     private var cachedLevel: SkyBlockLevelProgress? = null
 
     internal val isReplacingExperience: Boolean get() = currentLevel() != null

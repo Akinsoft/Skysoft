@@ -274,7 +274,7 @@ object SpotifyAuthentication {
         pending?.server?.stop(0)
     }
 
-    private fun settings() = SkysoftConfigGui.config().gui.information.spotifyDisplay.settings
+    private fun settings() = SkysoftConfigGui.config().gui.spotifyDisplay.settings
 
     private const val SPOTIFY_DASHBOARD = "https://developer.spotify.com/dashboard"
     private const val AUTHORIZATION_TIMEOUT_MINUTES = 5L

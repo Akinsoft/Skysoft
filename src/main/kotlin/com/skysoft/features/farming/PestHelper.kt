@@ -15,7 +15,7 @@ import com.skysoft.utils.input.InputUtilities
 import net.minecraft.client.Minecraft
 
 object PestHelper {
-    private val config get() = SkysoftConfigGui.config().farming.pests.pestHelper
+    private val config get() = SkysoftConfigGui.config().farming.pestHelper
     private val settings get() = config.settings
     private var sharedKeyWasDown = false
     private var warpKeyWasDown = false
