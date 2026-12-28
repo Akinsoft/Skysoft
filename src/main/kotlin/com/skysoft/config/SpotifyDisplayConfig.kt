@@ -47,7 +47,8 @@ class SpotifyDisplaySettingsConfig {
     @JvmField
     @field:ConfigOption(
         name = "1. Create Spotify App",
-        desc = "Open Spotify's dashboard, create an app, and select Web API when asked which APIs you plan to use.",
+        desc = "Requires Spotify Premium. Open Spotify's dashboard, create an app, and select Web API when asked " +
+            "which APIs you plan to use.",
     )
     @field:ConfigEditorButton(buttonText = "Open Dashboard")
     val openDashboard = Runnable { SpotifyAuthentication.openDashboard() }
