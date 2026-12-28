@@ -65,6 +65,12 @@ internal object AttributeShardConstants {
 
     fun isConsumable(shardName: String): Boolean = shardName !in snapshot.unconsumableAttributes
 
+    fun totalToMax(shardName: String): Int? {
+        val constants = snapshot
+        val rarity = constants.attributeInfo[shardName]?.rarity ?: return null
+        return constants.attributeLevelling[rarity]?.sum()?.takeIf { it > 0 }
+    }
+
     fun findTotalAmount(shardName: String, currentTier: Int, toNextTier: Int): Int? {
         val constants = snapshot
         val rarity = constants.attributeInfo[shardName]?.rarity ?: return null

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import com.skysoft.config.SkysoftConfigGui
 import com.skysoft.data.hypixel.HypixelLocationState
 import com.skysoft.data.hypixel.SkyBlockCookieBuffApi
+import com.skysoft.data.skyblock.AttributeShardCatalog
 import com.skysoft.data.skyblock.ItemListEntry
 import com.skysoft.data.skyblock.ItemListEntryKey
 import com.skysoft.data.skyblock.ItemListTierFamily
@@ -71,6 +72,7 @@ object ItemListController {
         }
         SkyBlockDataRepository.Demand.register("Item List", ::isItemListActive)
         SkyBlockCookieBuffApi.registerConsumer("Item List", ::isItemListViewerOpen)
+        AttributeShardCatalog.registerConsumer("Item List", ::isItemListActive)
         HudEditorRegistry.register(ItemListHudEditorElement { lastLayout })
         HudEditorRegistry.register(ItemListSearchHudEditorElement({ lastLayout }, searchField))
     }
