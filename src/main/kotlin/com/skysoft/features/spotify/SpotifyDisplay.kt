@@ -34,6 +34,7 @@ object SpotifyDisplay {
     private var shownAtMillis = 0L
     private val pollSchedule = SpotifyPollSchedule()
     private var nextPollAtNanos: Long? = null
+    private var hasReportedRefusal = false
     private val pollRequest = AsyncRequestSlot<SpotifyPlayback?>(completionExecutor = Minecraft.getInstance())
     private var nextTextureId = 0
     private val artworks = AsyncImageTextureCache<String>(
@@ -95,6 +96,7 @@ object SpotifyDisplay {
     }
 
     internal fun requestRefresh() {
+        hasReportedRefusal = false
         nextPollAtNanos = pollSchedule.requestedAt(System.nanoTime())
     }
 
@@ -124,12 +126,19 @@ object SpotifyDisplay {
             val completedAtNanos = System.nanoTime()
             val apiFailure = failure?.unwrapFutureFailure() as? SpotifyApiException
             val apiLimit = deferPollingForApiLimit(apiFailure, completedAtNanos)
+            if (failure == null) hasReportedRefusal = false
             when {
                 apiLimit != null -> SkysoftMod.LOGGER.debug(apiLimit.pollingLogMessage, apiFailure)
                 failure != null -> {
                     nextPollAtNanos = pollSchedule.nextAfterFailure(completedAtNanos)
                     if (apiFailure == null) {
                         SkysoftMod.LOGGER.debug("Could not refresh Spotify playback", failure.unwrapFutureFailure())
+                    } else if (apiFailure.statusCode == HTTP_FORBIDDEN && !hasReportedRefusal) {
+                        hasReportedRefusal = true
+                        SkysoftChat.error(
+                            "Spotify refused to share your playback. Check that the Spotify app's owner has Premium " +
+                                "and that your account is on the app's user list.",
+                        )
                     }
                 }
                 result == null -> {
