@@ -14,12 +14,15 @@ import com.skysoft.utils.MinecraftClient
 import com.skysoft.utils.SkysoftClientEvents
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
+import java.util.Optional
 import net.minecraft.client.gui.components.ChatComponent
 import net.minecraft.client.multiplayer.chat.GuiMessage
 import net.minecraft.client.multiplayer.chat.GuiMessageSource
 import net.minecraft.client.multiplayer.chat.GuiMessageTag
+import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.ComponentSerialization
+import net.minecraft.network.chat.Style
 
 object ChatHistoryPersistence {
     fun register() {
@@ -117,7 +120,19 @@ object ChatHistoryPersistence {
     )
 
     private fun encodeComponent(component: Component) =
-        ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, component).getOrThrow()
+        ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, component.withoutFileLinks()).getOrThrow()
+
+    private fun Component.withoutFileLinks(): Component {
+        val output = Component.empty()
+        var hasFileLink = false
+        visit({ style: Style, text: String ->
+            val isFileLink = style.clickEvent is ClickEvent.OpenFile
+            hasFileLink = hasFileLink || isFileLink
+            output.append(Component.literal(text).withStyle(if (isFileLink) style.withClickEvent(null) else style))
+            Optional.empty<Unit>()
+        }, Style.EMPTY)
+        return if (hasFileLink) output else this
+    }
 
     private fun decodeComponent(element: JsonElement): Component? =
         ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, element).result().orElse(null)
