@@ -62,6 +62,7 @@
     "LocalPlayerSlotLockMixin",
     "MinecraftInputMixin",
     "MinecraftSlotLockMixin",
+    "MoulConfigEditorMixin",
     "MouseHandlerMixin",
     "MultiPlayerGameModeMixin",
     "OverlayMessageAccessor",
