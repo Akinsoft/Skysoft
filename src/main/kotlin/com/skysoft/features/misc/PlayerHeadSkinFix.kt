@@ -53,12 +53,12 @@ object PlayerHeadSkinFix {
     }
 
     @JvmStatic
-    fun wornHeadRenderType(state: LivingEntityRenderState, renderType: RenderType): RenderType? {
+    fun wornHeadRenderType(state: LivingEntityRenderState, renderType: RenderType?): RenderType? {
         if (!enabled || state.wornHeadType != SkullBlock.Types.PLAYER) return renderType
         val owner = (state as FabricRenderState).getData(ownerKey) ?: return renderType
         val profile = state.wornHeadProfile
 
-        return if (isProfileLoaded(profile)) {
+        return if (renderType != null && isProfileLoaded(profile)) {
             headRenderTypes[owner] = renderType
             renderType
         } else {
