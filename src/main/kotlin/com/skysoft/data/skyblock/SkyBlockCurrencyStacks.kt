@@ -23,7 +23,7 @@ internal object SkyBlockCurrencyStacks {
         }
     }
 
-    private fun copperStack(amount: Long): ItemStack = itemStack(COPPER, amount, Items.COPPER_INGOT, "Copper")
+    private fun copperStack(amount: Long): ItemStack = itemStack(COPPER, amount, Items.COPPER_INGOT, "Brass")
 
     private fun moteStack(amount: Long): ItemStack =
         itemStack(MOTE, amount, MinecraftItems.pinkDye(), if (amount == 1L) "Mote" else "Motes")
@@ -37,7 +37,7 @@ internal object SkyBlockCurrencyStacks {
 
     fun supportedName(currency: String, amount: Long): String? = when (currency.uppercase(Locale.ROOT)) {
         COIN -> coinName(amount)
-        COPPER -> currencyName(amount, "Copper")
+        COPPER -> currencyName(amount, "Brass")
         MOTE -> moteName(amount)
         else -> null
     }
