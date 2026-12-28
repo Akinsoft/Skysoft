@@ -40,15 +40,19 @@
       ]
     },
     "WOLF": {
-      "islands": ["Hub", "The Park"],
-      "areas": ["Ruins", "Howling Cave", "Soul Cave", "Spirit Cave"],
+      "islands": ["Hub", "The Park", "Moonglade Marsh"],
+      "areas": ["Ruins", "Howling Cave", "Soul Cave", "Spirit Cave", "Restless Cave"],
       "items": [
         "BONE",
         "WOLF_TALISMAN",
         "PARK_CAVE_TRAVEL_SCROLL",
+        "PARK_SOUL_CAVE_TRAVEL_SCROLL",
+        "PARK_SPIRIT_CAVE_TRAVEL_SCROLL",
+        "RESTLESS_CAVE_TRAVEL_SCROLL",
         "HOUND;3",
         "HOUND;4",
         "WEAK_WOLF_CATALYST",
+        "STRONG_WOLF_CATALYST",
         "PET_ITEM_FORAGING_SKILL_BOOST_EPIC",
         "ATTRIBUTE_SHARD_COMBO;1",
         "ATTRIBUTE_SHARD_SLAYER_DISCOUNT;1"
@@ -255,6 +259,10 @@
       "COAL",
       "ENCHANTED_COAL",
       "ENCHANTED_COAL_BLOCK",
+      "RAW_COPPER",
+      "COPPER_INGOT",
+      "ENCHANTED_COPPER_INGOT",
+      "ENCHANTED_COPPER_BLOCK",
       "IRON_INGOT",
       "ENCHANTED_IRON",
       "ENCHANTED_IRON_BLOCK",
