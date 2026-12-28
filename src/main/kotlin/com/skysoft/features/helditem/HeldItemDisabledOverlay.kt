@@ -5,6 +5,8 @@ import com.skysoft.utils.EasingUtilities
 import com.skysoft.utils.animation.AnimationClock
 import com.skysoft.utils.gui.OverlayPanelStyle
 import com.skysoft.utils.gui.Rect
+import io.github.notenoughupdates.moulconfig.GuiTextures
+import io.github.notenoughupdates.moulconfig.platform.MoulConfigPlatform
 import kotlin.math.roundToInt
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -214,7 +216,7 @@ private object DisabledOverlayText {
 }
 
 private object DisabledOverlayTextures {
-    val BAR: Identifier = Identifier.fromNamespaceAndPath("moulconfig", "bar.png")
-    val OFF: Identifier = Identifier.fromNamespaceAndPath("moulconfig", "toggle_off.png")
-    val ON: Identifier = Identifier.fromNamespaceAndPath("moulconfig", "toggle_on.png")
+    val BAR: Identifier = MoulConfigPlatform.unwrap(GuiTextures.TOGGLE_BAR)
+    val OFF: Identifier = MoulConfigPlatform.unwrap(GuiTextures.TOGGLE_OFF)
+    val ON: Identifier = MoulConfigPlatform.unwrap(GuiTextures.TOGGLE_ON)
 }
