@@ -52,6 +52,11 @@
       "maxLevel": 5
     },
     {
+      "id": "butcher",
+      "name": "Butcher",
+      "maxLevel": 6
+    },
+    {
       "id": "caster",
       "name": "Caster",
       "maxLevel": 6
@@ -293,8 +298,13 @@
     },
     {
       "id": "looting",
-      "name": "Looting",
+      "name": "Looting (Legacy)",
       "maxLevel": 5
+    },
+    {
+      "id": "looting_new",
+      "name": "Looting",
+      "maxLevel": 7
     },
     {
       "id": "luck",
@@ -479,7 +489,7 @@
     {
       "id": "smoldering",
       "name": "Smoldering",
-      "maxLevel": 5
+      "maxLevel": 6
     },
     {
       "id": "snipe",
