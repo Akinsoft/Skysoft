@@ -1,5 +1,6 @@
 package com.skysoft.features.inventory.itemlist
 
+import com.skysoft.data.skyblock.attributeShardProgress
 import com.skysoft.data.skyblock.ItemListEntryKey
 import com.skysoft.data.skyblock.ItemListEntryKind
 import com.skysoft.data.skyblock.SkyBlockCurrencyStacks
@@ -267,9 +268,21 @@ private fun itemInfoLines(
         add("§7Motes Grubber base value: §d${SkyBlockCurrencyStacks.moteName(it)}")
     }
     if (info?.lore?.isNotEmpty() == true) {
-        addAll(cleanInfoLore(info))
+        addAll(cleanInfoLore(info).map { line -> shardProgressLine(key, line) })
     }
 }
+
+private fun shardProgressLine(key: ItemListEntryKey, line: String): String {
+    if (!key.id.startsWith(ATTRIBUTE_SHARD_ID_PREFIX)) return line
+    if (!line.cleanSkyBlockText().startsWith(SHARDS_TO_MAX_PREFIX)) return line
+    val progress = attributeShardProgress(key.id)
+        ?: return "$line §7(no data, open Hunting Box/Attribute Menu)"
+    val suffix = if (progress.remaining == 0) "§6§lMAXED" else "§7(${progress.remaining} more)"
+    return "§7Shards to max: §a${progress.syphoned}/${progress.total} $suffix"
+}
+
+private const val ATTRIBUTE_SHARD_ID_PREFIX = "ATTRIBUTE_SHARD_"
+private const val SHARDS_TO_MAX_PREFIX = "Shards to max:"
 
 private fun cleanInfoLore(info: SkyBlockItemInfo): List<String> = info.lore.filterNot { line ->
     val plain = line.cleanSkyBlockText()

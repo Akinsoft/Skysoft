@@ -38,6 +38,12 @@ object AttributeShardCatalog {
             wasActive = true
         }
         AttributeShardTransfers.register()
+        SkyBlockOpenInventoryApi.onChange(
+            "Attribute Shard open inventory",
+            isActive = isCatalogActive,
+        ) { snapshot ->
+            if (snapshot != null) readOpenInventory(snapshot.title, snapshot.items)
+        }
         ChatEvents.onVisibleMessage(
             "Attribute Shard chat",
             isActive = isCatalogActive,
@@ -240,6 +246,13 @@ object AttributeShardCatalog {
     private const val SHARD_BOX_BOOTSTRAP_LIMIT = 30
 }
 
+data class SkyBlockShardProgress(
+    val syphoned: Int,
+    val total: Int,
+) {
+    val remaining: Int get() = (total - syphoned).coerceAtLeast(0)
+}
+
 data class SkyBlockAttributeShardGain(
     val itemId: String,
     val amount: Int,
@@ -249,6 +262,14 @@ private data class ParsedShardAmount(
     val displayName: String,
     val amount: Int,
 )
+
+internal fun attributeShardProgress(internalName: String): SkyBlockShardProgress? {
+    if (!AttributeShardConstants.ensureLoaded()) return null
+    val shardName = consumableShardName(internalName) ?: return null
+    val syphoned = ProfileStorageApi.storage.attributeShards[shardName]?.amountSyphoned ?: return null
+    val total = AttributeShardConstants.totalToMax(shardName) ?: return null
+    return SkyBlockShardProgress(syphoned = syphoned.coerceIn(0, total), total = total)
+}
 
 private fun consumableShardName(internalName: String): String? =
     AttributeShardConstants.shardNameByInternalName(internalName)?.takeIf(AttributeShardConstants::isConsumable)
