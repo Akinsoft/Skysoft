@@ -16,7 +16,7 @@ import kotlin.math.abs
 internal object SpotifyWebApi {
     fun currentPlayback(): CompletableFuture<SpotifyPlayback?> = sendAuthorized(
         { CompletableFuture.completedFuture(null) },
-        { request(PLAYER_ENDPOINT, it).GET() },
+        { request(PLAYBACK_ENDPOINT, it).GET() },
     ) { response ->
         when (response.statusCode()) {
             HTTP_OK -> parsePlayback(response.body())
@@ -130,6 +130,7 @@ internal object SpotifyWebApi {
     }
 
     private const val PLAYER_ENDPOINT = "https://api.spotify.com/v1/me/player"
+    private const val PLAYBACK_ENDPOINT = "$PLAYER_ENDPOINT?additional_types=track,episode"
     private const val TRACK_TYPE = "track"
     private const val REQUEST_TIMEOUT_SECONDS = 15L
     private const val MAXIMUM_API_RESPONSE_BYTES = 1024L * 1024L
